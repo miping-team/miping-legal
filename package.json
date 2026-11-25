@@ -9,5 +9,8 @@
   },
   "dependencies": {
     "astro": "^7.4.11"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.2.1"
   }
 }

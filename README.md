@@ -1,15 +1,19 @@
-# 미핑(MiPing) · 약관 · 개인정보처리방침
+# 미핑(MiPing) · 웹사이트 (랜딩 + 약관 · 개인정보처리방침)
 
-미핑 앱의 개인정보처리방침·서비스 이용약관·아동 안전 정책 정적 사이트 (Astro, 흰 배경, CSS 모션).
+미핑의 유일한 웹사이트. 홍보 랜딩과 개인정보처리방침·서비스 이용약관·아동 안전 정책을 함께 배포한다 (Astro, 정적).
+예전 `miping-web`(Next.js) 랜딩은 2026-11-25 여기로 옮기고 폐기했다.
 
 | 경로 | 내용 |
 | --- | --- |
-| `/` | 정책 문서 목록 |
-| `/privacy.html` | 개인정보처리방침 |
-| `/terms.html` | 서비스 이용약관 |
-| `/child-safety.html` | 아동 안전 정책 |
+| `/` | 홍보 랜딩 |
+| `/legal` | 정책 문서 목록 |
+| `/privacy` | 개인정보처리방침 (`#account-deletion` = 회원 탈퇴·삭제) |
+| `/terms` | 서비스 이용약관 |
+| `/child-safety` | 아동 안전 정책 |
 
-URL은 `build.format: 'file'`로 기존 `.html` 경로를 유지한다 (스토어 등록 URL 호환).
+`build.format: 'file'`로 `/privacy.html` 같은 파일을 만들고, Cloudflare가 `.html` 없는 주소로도 연다.
+**경로와 `#account-deletion` 앵커는 바꾸지 않는다** — Play Console과 앱에 등록돼 있다.
+링크가 걸린 곳과 방침 수정 순서는 앱 저장소 `docs/release/site-links.md`를 본다.
 
 ## 개발 · 배포 (Cloudflare Workers Static Assets)
 
@@ -17,8 +21,9 @@ URL은 `build.format: 'file'`로 기존 `.html` 경로를 유지한다 (스토�
 npm install
 npm run dev          # 로컬 미리보기
 npm run build        # dist/ 생성
-npx wrangler deploy  # 배포 (wrangler login 필요)
 ```
+
+`main`에 push하면 GitHub Actions가 빌드·배포한다 (`.github/workflows/deploy.yml`).
 
 배포 주소: https://miping-legal.hotae0321.workers.dev
 

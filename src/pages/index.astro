@@ -1,36 +1,292 @@
 ---
-import Base from "../layouts/Base.astro";
+// 홍보 랜딩. 예전 miping-web(Next.js)을 옮겨 왔다 — 정책 문서와 한 사이트에서 배포한다.
+import '../styles/landing.css';
+import Icon from '../components/Icon.astro';
+import FairnessBar from '../components/FairnessBar.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+
+const og = new URL('/og.png', Astro.site).href;
+const steps = [
+  { icon: 'plus', title: '방 만들기', body: '카카오로 로그인하고 약속방을 만들어요.' },
+  { icon: 'send', title: '친구 초대', body: '카카오톡이나 6자리 코드로 불러요.' },
+  { icon: 'pin', title: '출발지 입력', body: '각자 출발 위치와 교통수단을 정하고 참석을 켜요.' },
+  { icon: 'heart', title: '찾고 추천하기', body: '공평한 후보를 함께 보고 마음에 드는 곳을 추천해요.' },
+];
+const rows = [['수', '32분', '80%'], ['민', '29분', '72%'], ['지', '31분', '77%']];
+const recommends = [
+  ['가장 공평해요', '성수역', '모두 29~32분', 3, true],
+  ['2번째 후보', '건대입구역', '모두 30~36분', 1, false],
+  ['번화가 대안', '왕십리역', '모두 31~38분', 0, false],
+];
 ---
-<Base title="미핑 · 이용약관 및 정책" description="미핑(MiPing) 이용약관 및 정책">
-  <h1>이용약관 및<br />정책</h1>
-  <p class="meta">친구들과 만나기 좋은 중간지점을 찾아주는 앱, 미핑(MiPing)</p>
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>미핑 — 우리 사이, 딱 좋은 중간</title>
+    <meta name="description" content="각자의 실제 이동시간을 비교해 모두에게 공평한 중간지점을 찾아주는 모임 앱, 미핑." />
+    <link rel="icon" href="/app-icon.png" />
+    <link rel="apple-touch-icon" href="/app-icon.png" />
+    <meta property="og:title" content="미핑 — 우리, 어디서 만날까?" />
+    <meta property="og:description" content="실제 이동시간으로 찾는, 모두에게 공평한 중간지점." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1792" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="미핑 앱 소개" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="미핑 — 우리, 어디서 만날까?" />
+    <meta name="twitter:description" content="실제 이동시간으로 찾는, 모두에게 공평한 중간지점." />
+    <meta name="twitter:image" content={og} />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  </head>
+  <body>
+    <main>
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="미핑 홈으로">
+          <img src="/app-icon.png" alt="" width="36" height="36" />
+          <span>미핑</span>
+        </a>
+        <nav aria-label="주요 메뉴">
+          <a href="#features">기능</a>
+          <a href="#how">이용 방법</a>
+          <a href="#fairness">공평함의 기준</a>
+        </nav>
+        <a class="header-cta" href="#coming-soon">출시 소식</a>
+      </header>
 
-  <ul class="links">
-    <li>
-      <a href="/privacy.html">
-        <span>개인정보처리방침
-          <span class="sub">어떤 정보를 왜 수집하고 어떻게 다루는지</span>
-        </span>
-        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-    </li>
-    <li>
-      <a href="/terms.html">
-        <span>서비스 이용약관
-          <span class="sub">미핑 이용에 관한 약속</span>
-        </span>
-        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-    </li>
-    <li>
-      <a href="/child-safety.html">
-        <span>아동 안전 정책
-          <span class="sub">아동 보호 표준과 신고 방법</span>
-        </span>
-        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-      </a>
-    </li>
-  </ul>
+      <section class="hero" id="top">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">모두에게 공평한 중간지점</p>
+          <h1>우리, 어디서 만날까?<br />모두 30분대인 곳에서.</h1>
+          <p class="hero-description">
+            미핑은 지도 위의 가운데가 아니라 각자의 실제 이동시간을 비교해,
+            누구 한 사람만 멀리 오지 않는 약속 장소를 찾아드려요.
+          </p>
+          <div class="hero-actions">
+            <StoreButtons />
+            <a class="text-link" href="#how">먼저 둘러보기 <Icon name="down" size={16} /></a>
+          </div>
+          <ul class="hero-points" aria-label="미핑 주요 특징">
+            <li>6명까지 한 방</li>
+            <li>대중교통 · 자가용</li>
+            <li>로그인 없이도 2곳 비교</li>
+          </ul>
+        </div>
 
-  <p class="footnav muted">문의: <a href="mailto:miping333@gmail.com">miping333@gmail.com</a></p>
-</Base>
+        <div class="hero-visual" aria-label="미핑 앱 중간지점 결과 화면 예시">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="app-bar">
+                <Icon name="left" size={18} />
+                <div><strong>토요일 저녁 약속</strong><small>4명 중 3명 참석</small></div>
+                <span></span>
+              </div>
+              <div class="mini-map" aria-hidden="true">
+                <span class="road road-a"></span>
+                <span class="road road-b"></span>
+                <span class="road road-c"></span>
+                <svg class="routes" viewBox="0 0 300 300" preserveAspectRatio="none">
+                  <path d="M52 58 Q110 90 150 140" />
+                  <path d="M252 70 Q210 110 150 140" />
+                  <path d="M66 236 Q100 180 150 140" />
+                </svg>
+                <span class="start-dot start-a">수</span>
+                <span class="start-dot start-b">민</span>
+                <span class="start-dot start-c">지</span>
+                <span class="mid-pin"><Icon name="pin" size={40} /></span>
+              </div>
+              <div class="result-sheet">
+                <span class="sheet-handle"></span>
+                <p class="result-label">가장 공평해요</p>
+                <div class="result-title">
+                  <div><strong>성수역</strong><span>모두 29~32분</span></div>
+                  <span class="heart-btn"><Icon name="heart" size={18} /></span>
+                </div>
+                <FairnessBar times={[29, 31, 32]} min={20} max={40} />
+                <p class="result-note">가장 오래 32분 · 차이 3분</p>
+                <div class="member-row"><span class="avatars"><i>수</i><i>민</i><i>지</i></span><span>3명 모두 30분대</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="float-panel">
+            <Icon name="clock" size={18} />
+            <div><small>이동시간 차이</small><b>최대 3분</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="미핑 서비스 요약">
+        <div><strong>6명</strong><span>한 방에 함께</span></div>
+        <div><strong>6곳</strong><span>공평한 후보 추천</span></div>
+        <div><strong>3곳</strong><span>한 사람이 추천할 수 있는 후보</span></div>
+      </section>
+
+      <section class="section-pad" id="features">
+        <div class="section-heading">
+          <p class="section-index">핵심 기능</p>
+          <h2>장소를 정하는 순간부터<br />좋은 약속이 되도록</h2>
+          <p>누군가의 양보로 정해지는 장소가 아니라, 모두의 이동을 함께 생각하는 만남을 만들어요.</p>
+        </div>
+        <div class="feature-list">
+          <article class="feature-card">
+            <div class="feature-copy">
+              <p class="chip">실제 이동시간</p>
+              <h3><span>지도의 가운데 말고,</span><span>실제 이동시간으로</span></h3>
+              <p class="feature-body">각자의 출발지와 교통수단으로 예상 이동시간을 계산해요. 가장 오래 걸리는 사람의 시간이 짧은 곳부터 보여줘요.</p>
+            </div>
+            <div class="feature-visual" aria-hidden="true">
+              <div class="panel">
+                <p class="result-label">가장 공평해요</p>
+                <div class="candidate-title"><strong>성수역</strong><span>모두 29~32분</span></div>
+                <div class="time-rows">
+                  {rows.map(([name, time, width]) => (
+                    <div class="time-row"><i>{name}</i><span><b style={`width:${width}`}></b></span><strong>{time}</strong></div>
+                  ))}
+                </div>
+                <p class="result-note">가장 오래 32분 · 차이 3분</p>
+              </div>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-copy">
+              <p class="chip">6명까지 한 방에</p>
+              <h3><span>카톡 하나로</span><span>모두 한 방에</span></h3>
+              <p class="feature-body">방을 만들고 카카오톡으로 초대하거나 6자리 코드를 보내요. 출발 위치는 각자 본인만 고칠 수 있어요.</p>
+            </div>
+            <div class="feature-visual" aria-hidden="true">
+              <div class="panel">
+                <p class="caption">토요일 저녁 약속</p>
+                <strong class="panel-title">친구를 초대해 주세요</strong>
+                <div class="invite-code"><span>482 916</span><b>복사</b></div>
+                <div class="member-row"><span class="avatars"><i>수</i><i>민</i><i>지</i><i>현</i></span><span class="attend">{[1, 1, 1, 0].map((on) => <i class={on ? 'on' : ''}></i>)}</span><small>3/4 참석</small></div>
+              </div>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-copy">
+              <p class="chip">후보 최대 6곳</p>
+              <h3><span>후보를 보고,</span><span>함께 추천해요</span></h3>
+              <p class="feature-body">후보를 넘겨 보며 한 사람당 3곳까지 추천해요. 고른 곳까지 각자의 가는 길도 바로 봐요.</p>
+            </div>
+            <div class="feature-visual" aria-hidden="true">
+              <div class="recommend-list">
+                {recommends.map(([label, name, range, votes, mine]) => (
+                  <div class={`recommend-card${mine ? ' is-mine' : ''}`}>
+                    <div><p class="candidate-label">{label}</p><strong>{name}</strong><span>{range}</span></div>
+                    <span class="votes"><Icon name="heart" size={16} />{votes}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="how" id="how">
+        <div class="how-inner">
+          <div class="section-heading left">
+            <p class="section-index">이용 방법</p>
+            <h2>약속 장소 고민,<br />네 단계면 끝</h2>
+            <p>복잡한 계산은 미핑이 할게요. 친구들은 각자 출발지만 알려주세요.</p>
+          </div>
+          <ol class="step-list">
+            {steps.map((step, index) => (
+              <li>
+                <span class="step-icon"><Icon name={step.icon} size={22} /></span>
+                <span class="step-count">{index + 1}단계</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="fairness section-pad" id="fairness">
+        <div class="fairness-copy">
+          <p class="section-index">공평함의 기준</p>
+          <h2>평균보다 중요한 건,<br />가장 오래 걸리는 사람</h2>
+          <p>미핑은 후보마다 가장 오래 걸리는 사람의 이동시간을 먼저 봐요. 한 사람의 긴 이동이 평균 속에 숨지 않도록요.</p>
+          <ul class="rules">
+            <li><b>가장 오래 걸리는 시간</b>이 짧은 후보부터</li>
+            <li><b>환승 한 번은 5분</b>으로 쳐서 한 번에 오는 길을 우대</li>
+            <li><b>차이가 20분을 넘는 후보</b>는 뒤로 보내고 알려줘요</li>
+          </ul>
+        </div>
+        <div class="comparison" aria-label="중간지점 후보 이동시간 비교 예시">
+          <div class="compare-head"><span>후보 비교</span><small>예상 이동시간</small></div>
+          <div class="candidate">
+            <p class="result-label">가장 공평해요</p>
+            <div class="candidate-title"><strong>성수역</strong><span>모두 28~36분</span></div>
+            <FairnessBar times={[28, 33, 36]} min={10} max={50} />
+            <p class="result-note">가장 오래 36분 · 차이 8분</p>
+          </div>
+          <div class="candidate is-muted">
+            <p class="candidate-label">2번째 후보</p>
+            <div class="candidate-title"><strong>시청역</strong><span>15~48분</span></div>
+            <FairnessBar times={[15, 22, 48]} min={10} max={50} />
+            <p class="result-note">한 명 오래 걸려요 · 차이 33분</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="privacy section-pad">
+        <div class="privacy-card">
+          <span class="privacy-icon"><Icon name="shield" size={28} /></span>
+          <div class="privacy-copy">
+            <p class="section-index">안심하고 쓰도록</p>
+            <h2>필요한 정보만,<br />투명하게 다뤄요</h2>
+            <p>출발 위치는 직접 선택할 때만 저장되고, 같은 방의 참여자에게만 보여요. 무엇을 왜 모으고 언제 지우는지 숨김없이 안내해요.</p>
+          </div>
+          <div class="legal-links">
+            <a href="/privacy.html">개인정보처리방침 <Icon name="arrow" size={18} /></a>
+            <a href="/terms.html">서비스 이용약관 <Icon name="arrow" size={18} /></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta" id="coming-soon">
+        <img class="final-app-icon" src="/app-icon-original.png" alt="미핑 앱 아이콘" width="88" height="88" />
+        <p>우리의 다음 약속</p>
+        <h2>이번에는,<br />미핑에서 만나요</h2>
+        <span>Android와 iPhone 앱을 준비하고 있어요.</span>
+        <StoreButtons />
+      </section>
+
+      <footer>
+        <div class="footer-brand"><img src="/app-icon.png" alt="" width="30" height="30" /><strong>미핑</strong><span>모두에게 공평한 중간지점</span></div>
+        <div class="footer-links"><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">서비스 이용약관</a><a href="/child-safety.html">아동 안전 정책</a><a href="mailto:miping333@gmail.com">문의</a></div>
+        <p>© 2026 MiPing. All rights reserved.</p>
+        <p class="store-credits">Apple 및 Apple 로고는 Apple Inc.의 상표입니다. Google Play 및 Google Play 로고는 Google LLC의 상표입니다.</p>
+      </footer>
+    </main>
+    <script>
+      // 스크롤 모션: 한 번만 나타나는 리빌(.will-reveal → .in, landing.css)과 헤더 스크롤 상태.
+      const TARGETS = '.stats > div, .section-heading > *, .feature-card, .step-list li, .fairness-copy > :not(.rules), .rules li, .comparison, .privacy-card, .final-cta';
+      // 가장 긴 리빌(지연+재생)이 약 1.3초 — 그 뒤 클래스를 떼서 hover 전환이 지연 없이 돈다.
+      const SETTLE_MS = 1600;
+      const header = document.querySelector('.site-header');
+      const onScroll = () => header?.classList.toggle('is-scrolled', scrollY > 8);
+      onScroll();
+      addEventListener('scroll', onScroll, { passive: true });
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const el = entry.target;
+            el.classList.add('in');
+            io.unobserve(el);
+            setTimeout(() => el.classList.remove('will-reveal', 'in'), SETTLE_MS);
+          }
+        }, { rootMargin: '0px 0px -12% 0px' });
+        document.querySelectorAll(TARGETS).forEach((el) => {
+          el.classList.add('will-reveal');
+          io.observe(el);
+        });
+      }
+    </script>
+  </body>
+</html>

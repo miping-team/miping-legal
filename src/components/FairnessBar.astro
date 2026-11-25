@@ -1,0 +1,9 @@
+---
+// 앱의 FairnessBar처럼 시간축 위 점들: 점이 모일수록 공평.
+const { times, min, max } = Astro.props;
+const pos = (t) => `${((t - min) / (max - min)) * 100}%`;
+---
+<div class="fair-bar" aria-hidden="true">
+  <span class="fair-span" style={`left:${pos(Math.min(...times))};right:calc(100% - ${pos(Math.max(...times))})`}></span>
+  {times.map((t, i) => <i style={`left:${pos(t)};--i:${i}`}></i>)}
+</div>
