@@ -20,3 +20,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
+          wranglerVersion: "4" # 액션 기본(3.x)은 assets 전용 설정을 못 읽어 'Missing entry-point'로 실패
