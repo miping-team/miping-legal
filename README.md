@@ -10,6 +10,7 @@
 | `/privacy` | 개인정보처리방침 (`#account-deletion` = 회원 탈퇴·삭제) |
 | `/terms` | 서비스 이용약관 |
 | `/child-safety` | 아동 안전 정책 |
+| `/updates` | 업데이트 소식 — 앱 저장소 `CHANGELOG.md`의 출시 버전을 사용자 말로 옮긴 것 (동기화 규칙: 앱 저장소 `CLAUDE.md` §8) |
 
 `build.format: 'file'`로 `/privacy.html` 같은 파일을 만들고, Cloudflare가 `.html` 없는 주소로도 연다.
 **경로와 `#account-deletion` 앵커는 바꾸지 않는다** — Play Console과 앱에 등록돼 있다.
